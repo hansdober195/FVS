@@ -1,5 +1,5 @@
 /**
- * FVS - Conector Supabase REST API para GitHub Pages
+ * FVS - Conector Supabase REST + Realtime WebSockets
  */
 
 const SUPABASE_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co';
@@ -7,6 +7,8 @@ const SUPABASE_REST_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co/rest/v1/';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3rY_Sdj0pkR1OU_nqBx2cA_DZ1mET2v';
 
 let _cache = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
+let TAREAS_TABLE = 'tareas';
+let _rtChannel = null;
 
 async function sbRequest(endpoint, method = 'GET', body = null, extraHeaders = {}) {
   const headers = {
@@ -51,9 +53,7 @@ async function fetchUrlMetadataClient(url) {
     if (!url || !/^https?:\/\//i.test(url.trim())) return { success: false };
     const res = await fetch(`https://api.microlink.io?url=${encodeURIComponent(url.trim())}`);
     const json = await res.json();
-    if (json.status !== 'success' || !json.data || !json.data.title) {
-      return { success: false };
-    }
+    if (json.status !== 'success' || !json.data || !json.data.title) return { success: false };
     return {
       success: true,
       nombre: json.data.title.trim().slice(0, 90),
@@ -71,47 +71,63 @@ function upsertLocal(list, item) {
   else list.push(item);
 }
 
+function mapTareaRow(r) {
+  return {
+    id: r.id,
+    titulo: r.titulo,
+    fecha: r.fecha || '',
+    quien: r.asignado || r.quien || 'Papá',
+    hecho: Boolean(r.completada !== undefined ? r.completada : r.hecho)
+  };
+}
+
+function mapGastoRow(r) {
+  return {
+    id: r.id,
+    servicio: r.servicio,
+    monto: Number(r.monto) || 0,
+    fecha: r.fecha || '',
+    quien: r.quien || 'Papá',
+    pagado: Boolean(r.pagado)
+  };
+}
+
 const FVS_DB = {
   async getTareas() {
-    const rows = (await sbRequest('tareas?select=*&order=id.asc')) || [];
-    return rows.map(r => ({
-      id: r.id,
-      titulo: r.titulo,
-      fecha: r.fecha || '',
-      quien: r.asignado || 'Papá',
-      asignado: r.asignado || 'Papá',
-      hecho: Boolean(r.completada),
-      completada: Boolean(r.completada)
-    }));
+    let rows;
+    try {
+      rows = (await sbRequest('tareas?select=*&order=id.asc')) || [];
+      TAREAS_TABLE = 'tareas';
+    } catch (e) {
+      rows = await safeSelect('pendientes?select=*&order=id.asc');
+      TAREAS_TABLE = 'pendientes';
+    }
+    return rows.map(mapTareaRow);
   },
 
   async saveTarea(item) {
     const id = item.id || ('tar_' + Date.now());
-    const completada = Boolean(item.completada !== undefined ? item.completada : item.hecho);
-    const asignado = item.asignado || item.quien || 'Papá';
-    const payload = { id, titulo: item.titulo, fecha: item.fecha || todayStrLocal(), asignado, completada };
-    await sbRequest('tareas?on_conflict=id', 'POST', payload, { 'Prefer': 'resolution=merge-duplicates' });
-    return { ...payload, quien: asignado, hecho: completada };
+    const done = Boolean(item.completada !== undefined ? item.completada : item.hecho);
+    const who = item.asignado || item.quien || 'Papá';
+    const payload = TAREAS_TABLE === 'tareas'
+      ? { id, titulo: item.titulo, fecha: item.fecha || todayStrLocal(), asignado: who, completada: done }
+      : { id, titulo: item.titulo, fecha: item.fecha || todayStrLocal(), quien: who, hecho: done };
+    await sbRequest(`${TAREAS_TABLE}?on_conflict=id`, 'POST', payload, { 'Prefer': 'resolution=merge-duplicates' });
+    return { id, titulo: item.titulo, fecha: payload.fecha, quien: who, hecho: done };
   },
 
-  async toggleTarea(id, completada) {
-    await sbRequest(`tareas?id=eq.${encodeURIComponent(id)}`, 'PATCH', { completada: Boolean(completada) });
+  async toggleTarea(id, done) {
+    const patch = TAREAS_TABLE === 'tareas' ? { completada: Boolean(done) } : { hecho: Boolean(done) };
+    await sbRequest(`${TAREAS_TABLE}?id=eq.${encodeURIComponent(id)}`, 'PATCH', patch);
   },
 
   async deleteTarea(id) {
-    await sbRequest(`tareas?id=eq.${encodeURIComponent(id)}`, 'DELETE');
+    await sbRequest(`${TAREAS_TABLE}?id=eq.${encodeURIComponent(id)}`, 'DELETE');
   },
 
   async getGastos() {
-    const rows = (await sbRequest('gastos?select=*&order=id.asc')) || [];
-    return rows.map(r => ({
-      id: r.id,
-      servicio: r.servicio,
-      monto: Number(r.monto) || 0,
-      fecha: r.fecha || '',
-      quien: r.quien || 'Papá',
-      pagado: Boolean(r.pagado)
-    }));
+    const rows = await safeSelect('gastos?select=*&order=id.asc');
+    return rows.map(mapGastoRow);
   },
 
   async saveGasto(item) {
@@ -133,6 +149,64 @@ const FVS_DB = {
     if (pagado) patch.fecha = todayStrLocal();
     await sbRequest(`gastos?id=eq.${encodeURIComponent(id)}`, 'PATCH', patch);
     return patch;
+  },
+
+  subscribeRealtime(onUpdate, onStatus) {
+    if (!window.supabase || !window.supabase.createClient) return;
+    if (_rtChannel) return;
+
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+
+    _rtChannel = client
+      .channel('fvs-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public' }, payload => {
+        const { table, eventType, new: rowNew, old: rowOld } = payload;
+
+        if (table === 'tareas' || table === 'pendientes') {
+          if (eventType === 'DELETE' && rowOld) {
+            _cache.pendientes = _cache.pendientes.filter(x => String(x.id) !== String(rowOld.id));
+          } else if (rowNew) {
+            upsertLocal(_cache.pendientes, mapTareaRow(rowNew));
+          }
+        } else if (table === 'gastos') {
+          if (eventType === 'DELETE' && rowOld) {
+            _cache.gastos = _cache.gastos.filter(x => String(x.id) !== String(rowOld.id));
+          } else if (rowNew) {
+            upsertLocal(_cache.gastos, mapGastoRow(rowNew));
+          }
+        } else if (table === 'compras') {
+          if (eventType === 'DELETE' && rowOld) {
+            _cache.compras = _cache.compras.filter(x => String(x.id) !== String(rowOld.id));
+          } else if (rowNew) {
+            upsertLocal(_cache.compras, { ...rowNew, precio: Number(rowNew.precio) || 0 });
+          }
+        } else if (table === 'calendario') {
+          if (eventType === 'DELETE' && rowOld) {
+            _cache.calendario = _cache.calendario.filter(x => String(x.id) !== String(rowOld.id));
+          } else if (rowNew) {
+            upsertLocal(_cache.calendario, {
+              id: rowNew.id,
+              dia: rowNew.dia,
+              comida: rowNew.comida,
+              platoId: rowNew.plato_id,
+              platoNombre: rowNew.plato_nombre
+            });
+          }
+        } else if (table === 'catalogo') {
+          if (eventType === 'DELETE' && rowOld) {
+            _cache.catalogo = _cache.catalogo.filter(x => String(x.id) !== String(rowOld.id));
+          } else if (rowNew) {
+            upsertLocal(_cache.catalogo, rowNew);
+          }
+        }
+
+        if (typeof onUpdate === 'function') onUpdate(_cache, table);
+      })
+      .subscribe(status => {
+        if (typeof onStatus === 'function') onStatus(status);
+      });
   }
 };
 
@@ -180,7 +254,7 @@ window.runServer = async function(action, ...args) {
       case 'togglePendiente':
       case 'toggleTarea': {
         const item = _cache.pendientes.find(x => String(x.id) === String(args[0]));
-        if (item) { item.hecho = Boolean(args[1]); item.completada = Boolean(args[1]); }
+        if (item) item.hecho = Boolean(args[1]);
         await FVS_DB.toggleTarea(args[0], args[1]);
         result = _cache;
         break;
