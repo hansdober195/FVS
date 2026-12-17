@@ -1,27 +1,22 @@
 /**
- * FVS - Conector Supabase REST API optimizado (sin re-fetch en cada clic)
+ * FVS - Conector Supabase REST API para GitHub Pages
  */
 
 const SUPABASE_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co';
 const SUPABASE_REST_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co/rest/v1/';
-const SUPABASE_PUBLISHABLE_KEY = 'PEGA_AQUI_TU_PUBLISHABLE_KEY_COMPLETA';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3rY_Sdj0pkR1OU_nqBx2cA_DZ1mET2v';
 
 let _cache = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
 
 async function sbRequest(endpoint, method = 'GET', body = null, extraHeaders = {}) {
-  if (!SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY.includes('PEGA_AQUI')) {
-    if (typeof showApiWarning === 'function') {
-      showApiWarning('⚠️ Falta pegar tu Publishable key en db.js.');
-    }
-    throw new Error('Falta SUPABASE_PUBLISHABLE_KEY en db.js');
-  }
-
   const headers = {
     'apikey': SUPABASE_PUBLISHABLE_KEY,
-    'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
     'Content-Type': 'application/json',
     ...extraHeaders
   };
+  if (SUPABASE_PUBLISHABLE_KEY.startsWith('eyJ')) {
+    headers['Authorization'] = `Bearer ${SUPABASE_PUBLISHABLE_KEY}`;
+  }
 
   const options = { method, headers };
   if (body !== null) options.body = JSON.stringify(body);
@@ -71,7 +66,7 @@ async function fetchUrlMetadataClient(url) {
 }
 
 function upsertLocal(list, item) {
-  const idx = list.findIndex(x => x.id === item.id);
+  const idx = list.findIndex(x => String(x.id) === String(item.id));
   if (idx >= 0) list[idx] = item;
   else list.push(item);
 }
@@ -175,7 +170,6 @@ window.runServer = async function(action, ...args) {
         break;
       }
 
-      /* TAREAS (PENDIENTES) */
       case 'savePendiente':
       case 'saveTarea': {
         const saved = await FVS_DB.saveTarea(args[0]);
@@ -185,7 +179,7 @@ window.runServer = async function(action, ...args) {
       }
       case 'togglePendiente':
       case 'toggleTarea': {
-        const item = _cache.pendientes.find(x => x.id === args[0]);
+        const item = _cache.pendientes.find(x => String(x.id) === String(args[0]));
         if (item) { item.hecho = Boolean(args[1]); item.completada = Boolean(args[1]); }
         await FVS_DB.toggleTarea(args[0], args[1]);
         result = _cache;
@@ -193,13 +187,12 @@ window.runServer = async function(action, ...args) {
       }
       case 'deletePendiente':
       case 'deleteTarea': {
-        _cache.pendientes = _cache.pendientes.filter(x => x.id !== args[0]);
+        _cache.pendientes = _cache.pendientes.filter(x => String(x.id) !== String(args[0]));
         await FVS_DB.deleteTarea(args[0]);
         result = _cache;
         break;
       }
 
-      /* GASTOS CORRIENTES */
       case 'saveGasto': {
         const saved = await FVS_DB.saveGasto(args[0]);
         upsertLocal(_cache.gastos, saved);
@@ -208,24 +201,23 @@ window.runServer = async function(action, ...args) {
       }
       case 'toggleGastoPagado': {
         const patch = await FVS_DB.toggleGastoPagado(args[0], args[1]);
-        const item = _cache.gastos.find(x => x.id === args[0]);
+        const item = _cache.gastos.find(x => String(x.id) === String(args[0]));
         if (item) Object.assign(item, patch);
         result = _cache;
         break;
       }
 
-      /* MENÚ, CALENDARIO Y COMPRAS */
       case 'addMenuToCalendar': {
-        const id = 'cal_' + Date.now();
+        const id = args[4] || ('cal_' + Date.now());
         await sbRequest('calendario', 'POST', {
           id, dia: args[0], comida: args[1], plato_id: args[2], plato_nombre: args[3]
         });
-        _cache.calendario.push({ id, dia: args[0], comida: args[1], platoId: args[2], platoNombre: args[3] });
+        upsertLocal(_cache.calendario, { id, dia: args[0], comida: args[1], platoId: args[2], platoNombre: args[3] });
         result = _cache;
         break;
       }
       case 'removeMenuFromCalendar': {
-        _cache.calendario = _cache.calendario.filter(x => x.id !== args[0]);
+        _cache.calendario = _cache.calendario.filter(x => String(x.id) !== String(args[0]));
         await sbRequest(`calendario?id=eq.${encodeURIComponent(args[0])}`, 'DELETE');
         result = _cache;
         break;
@@ -240,7 +232,7 @@ window.runServer = async function(action, ...args) {
         break;
       }
       case 'deletePlato': {
-        _cache.catalogo = _cache.catalogo.filter(x => x.id !== args[0]);
+        _cache.catalogo = _cache.catalogo.filter(x => String(x.id) !== String(args[0]));
         await sbRequest(`catalogo?id=eq.${encodeURIComponent(args[0])}`, 'DELETE');
         result = _cache;
         break;
@@ -268,14 +260,14 @@ window.runServer = async function(action, ...args) {
         break;
       }
       case 'toggleCompra': {
-        const item = _cache.compras.find(x => x.id === args[0]);
+        const item = _cache.compras.find(x => String(x.id) === String(args[0]));
         if (item) item.comprado = Boolean(args[1]);
         await sbRequest(`compras?id=eq.${encodeURIComponent(args[0])}`, 'PATCH', { comprado: Boolean(args[1]) });
         result = _cache;
         break;
       }
       case 'deleteCompra': {
-        _cache.compras = _cache.compras.filter(x => x.id !== args[0]);
+        _cache.compras = _cache.compras.filter(x => String(x.id) !== String(args[0]));
         await sbRequest(`compras?id=eq.${encodeURIComponent(args[0])}`, 'DELETE');
         result = _cache;
         break;
