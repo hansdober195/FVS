@@ -624,10 +624,6 @@
     }
 
     async function runServer(action, ...args) {
-      if (!API_URL || API_URL.includes('PEGA_AQUI')) {
-        showApiWarning('⚠️ Falta pegar tu URL /exec de Apps Script en API_URL dentro de index.html.');
-        return state;
-      }
       setLoading(true);
       try {
         const res = await fetch(API_URL, {
