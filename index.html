@@ -1,6 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>FVS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(18, 20, 23, 0.82) 45%, rgba(10, 12, 16, 0.90) 100%);
+      --glass-inner: rgba(255, 255, 255, 0.035);
+      --glass-surface: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-soft: rgba(255, 255, 255, 0.07);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --text: #FFFFFF;
+      --sub: #D1D5DB;
+      --muted: #9CA3AF;
+      --dim: #6B7280;
+      --amber: #F59E0B;
+      --purple: #A855F7;
+      --green: #34D399;
+      --sky: #38BDF8;
+      --blue: #2563EB;
+      --font-title: 'Outfit', Helvetica, Arial, sans-serif;
+      --font-body: Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 4%, rgba(56, 189, 248, 0.10), transparent 38%),
+        radial-gradient(circle at 88% 28%, rgba(245, 158, 11, 0.08), transparent 36%),
+        radial-gradient(circle at 20% 65%, rgba(168, 85, 247, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 92%, rgba(52, 211, 153, 0.07), transparent 38%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-body);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      min-height: 100vh;
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 465px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 32px;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+    }
+    .brand-title {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.18);
+    }
+
+    .section-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 12px 32px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .sec-icon { font-size: 18px; }
+    .sec-title { font-family: var(--font-title); font-size: 19.5px; font-weight: 700; letter-spacing: 0.6px; }
+    .badge-count {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      color: #D1D5DB;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-width: 25px;
+      height: 25px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 7px;
+    }
+    .header-right { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #FFFFFF; }
+    .chev { color: var(--muted); font-size: 14px; transition: transform 0.18s; }
+    .collapsed .chev { transform: rotate(-90deg); }
+    .collapsed .sec-body { display: none; }
+    .sec-body { display: flex; flex-direction: column; gap: 12px; }
+
+    .label-caps { font-size: 13.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; }
+    .label-sm { font-size: 13.5px; font-weight: 700; color: var(--sub); }
+    .label-muted { font-size: 13.5px; color: var(--muted); }
+
+    .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .day-btn {
+      background: var(--glass-surface);
+      color: var(--muted);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-highlight);
+      border-radius: 9px;
+      height: 32px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .day-btn.has-items { color: #F3F4F6; }
+    .day-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.75);
+      color: #FBBF24;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 12px rgba(245, 158, 11, 0.18);
+    }
+    .dot-amber { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--amber); display: inline-block; }
+
+    .added-title { font-size: 13px; font-weight: 700; color: #FBBF24; letter-spacing: 0.5px; }
+    .added-card {
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-highlight);
+      border-radius: 10px;
+      padding: 8px 10px 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .added-text { display: flex; align-items: center; gap: 9px; font-size: 14px; color: #E5E7EB; line-height: 1.35; }
+    .btn-del {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      color: #FCA5A5;
+      border-radius: 7px;
+      width: 28px;
+      height: 26px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-input, .text-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      padding: 10px 13px;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+    }
+    .text-input.sm { background: rgba(255, 255, 255, 0.05); border-radius: 9px; padding: 8px 12px; font-size: 14px; }
+    .search-input::placeholder, .text-input::placeholder { color: var(--dim); }
+    .search-input:focus, .text-input:focus { border-color: rgba(56, 189, 248, 0.6); }
+
+    .chips-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-highlight);
+      color: var(--sub);
+      border-radius: 99px;
+      padding: 4px 11px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip.active-amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.8); color: #FBBF24; font-weight: 700; }
+    .chip.active-blue { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.8); color: var(--sky); font-weight: 700; }
+    .chip.active-purple { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.8); color: #E9D5FF; font-weight: 700; }
+    .chip.active-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.8); color: #6EE7B7; font-weight: 700; }
+
+    .catalog-scroll { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px; }
+    .dish-item { padding: 9px 0; border-bottom: 1px solid var(--glass-border-soft); display: flex; flex-direction: column; gap: 10px; }
+    .dish-item:last-child { border-bottom: none; }
+    .dish-item.expanded {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      box-shadow: var(--glass-highlight), 0 6px 20px rgba(0, 0, 0, 0.5);
+      border-radius: 13px;
+      padding: 13px;
+    }
+    .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dish-name { font-size: 15.5px; font-weight: 700; color: #FFFFFF; }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .tag-Pollo { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .tag-Huevo { background: rgba(253, 230, 138, 0.14); color: #FDE68A; }
+    .tag-Cerdo { background: rgba(249, 168, 212, 0.14); color: #F9A8D4; }
+    .tag-Res { background: rgba(252, 165, 165, 0.14); color: #FCA5A5; }
+    .tag-Pescado { background: rgba(56, 189, 248, 0.15); color: #38BDF8; }
+    .tag-Embutido { background: rgba(253, 186, 116, 0.15); color: #FDBA74; }
+    .tag-tipo { background: var(--glass-surface); color: var(--sub); }
+
+    .actions-inline { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-edit { background: transparent; border: none; color: var(--muted); font-size: 17px; cursor: pointer; padding: 3px 5px; }
+    .btn-add-sm {
+      background: rgba(37, 99, 235, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      box-shadow: var(--glass-highlight);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .meal-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .meal-btn {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      color: #FFFFFF;
+      border-radius: 10px;
+      height: 42px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .meal-btn:hover { background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #FBBF24; }
+
+    .dashed-bar {
+      background: var(--glass-inner);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .dashed-bar span { font-size: 15px; font-weight: 700; color: var(--sub); }
+    .plus-sq {
+      width: 44px;
+      height: 29px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: var(--glass-highlight);
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-highlight), 0 4px 14px rgba(0, 0, 0, 0.45);
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .item-card.done { opacity: 0.65; }
+    .chk-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.6px solid var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .chk-box.checked-blue { background: var(--blue); border-color: #60A5FA; }
+    .chk-box.checked-green { background: #10B981; border-color: #6EE7B7; }
+    .chk-box.checked-sky { background: #0EA5E9; border-color: #7DD3FC; }
+
+    .thumb-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 9px;
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border-soft);
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .item-main { flex: 1; min-width: 0; }
+    .item-title { font-size: 15px; font-weight: 700; color: #FFFFFF; word-break: break-word; line-height: 1.3; }
+    .item-card.done .item-title { text-decoration: line-through; color: var(--muted); font-weight: 400; }
+    .item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .price-txt { color: #FBBF24; font-weight: 700; font-size: 13.5px; }
+    .who-badge {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--sky);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .btn-pag {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sky);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pag.paid { background: var(--glass-surface); border-color: var(--glass-border-soft); color: var(--muted); }
+
+    .inline-form {
+      background: rgba(12, 14, 18, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 13px;
+      padding: 14px;
+      border: 1.2px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 8px 24px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .form-head { font-family: var(--font-title); display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; }
+    .btn-close-txt { background: transparent; border: none; font-family: var(--font-body); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .url-row { display: flex; gap: 8px; }
+    .btn-fetch {
+      background: rgba(126, 34, 206, 0.9);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow: var(--glass-highlight);
+      color: #FFFFFF;
+      border-radius: 9px;
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      color: #FBBF24;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-btn {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-highlight);
+      color: var(--sub);
+      border-radius: 9px;
+      height: 33px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .seg-btn.active-blue { background: rgba(56, 189, 248, 0.16); border-color: var(--sky); color: var(--sky); font-weight: 700; }
+    .seg-btn.active-green { background: rgba(52, 211, 153, 0.16); border-color: var(--green); color: #6EE7B7; font-weight: 700; }
+
+    .btn-primary {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--glass-highlight);
+      border-radius: 10px;
+      height: 40px;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      border-radius: 10px;
+      height: 40px;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .form-hint { font-size: 12.5px; color: var(--muted); }
+
+    .cal-day-block {
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-highlight);
+      border-radius: 10px;
+      padding: 9px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cal-day-title { font-family: var(--font-title); font-size: 14.5px; font-weight: 700; color: var(--sky); }
+    .cal-row { font-size: 13.5px; color: #E5E7EB; }
+
+    #loader {
+      position: fixed;
+      top: 10px;
+      right: 14px;
+      background: rgba(16, 29, 54, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--sky);
+      color: var(--sky);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">Sincronizando...</div>
+
+  <div class="app-wrap">
+    <div class="brand-bar">
+      <span class="brand-title">FVS</span>
+      <span class="label-muted">Hogar</span>
+    </div>
+
+    <div id="api-warning" class="warn-box" style="display:none;"></div>
+
+    <!-- 0. CALENDARIO -->
+    <div class="section-card" id="sec-cal">
+      <div class="sec-header" onclick="toggleSection('sec-cal')">
+        <div class="sec-title-wrap">
+          <span class="sec-icon" style="color:#38BDF8;">📅</span>
+          <span class="sec-title">CALENDARIO</span>
+          <span class="badge-count" id="cal-count">0</span>
+        </div>
+        <div class="header-right">
+          <span style="color:var(--muted);font-size:14px;">Semana</span>
+          <span class="chev">▼</span>
+        </div>
+      </div>
+      <div class="sec-body" id="cal-body"></div>
+    </div>
+
+    <!-- 1. MENÚ -->
+    <div class="section-card" id="sec-menu">
+      <div class="sec-header" onclick="toggleSection('sec-menu')">
+        <div class="sec-title-wrap">
+          <span class="sec-icon" style="color:#F59E0B;">🍴</span>
+          <span class="sec-title">MENÚ</span>
+          <span class="badge-count" id="menu-count">0</span>
+        </div>
+        <div class="header-right"><span class="chev">▼</span></div>
+      </div>
+
+      <div class="sec-body">
+        <div class="label-caps">DÍA BASE</div>
+        <div class="days-strip" id="menu-days-strip"></div>
+
+        <div class="added-title">YA AÑADIDO EN CALENDARIO</div>
+        <div id="menu-added-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+
+        <input type="text" class="search-input" id="menu-search" placeholder="Buscar plato o ingrediente..." oninput="renderMenuCatalog()" />
+
+        <div class="chips-row" id="menu-prot-chips"></div>
+        <div class="chips-row" id="menu-tipo-chips"></div>
+
+        <div class="label-caps" style="margin-top:3px;">PLATOS ELEGIBLES</div>
+        <div class="catalog-scroll" id="menu-catalog-list"></div>
+
+        <div id="menu-form-container"></div>
+      </div>
+    </div>
+
+    <!-- 2. COMPRAS -->
+    <div class="section-card" id="sec-compras">
+      <div class="sec-header" onclick="toggleSection('sec-compras')">
+        <div class="sec-title-wrap">
+          <span class="sec-icon" style="color:#A855F7;">🛒</span>
+          <span class="sec-title">COMPRAS</span>
+          <span class="badge-count" id="compras-count">0</span>
+        </div>
+        <div class="header-right">
+          <span id="compras-total">S/ 0.00</span>
+          <span class="chev">▼</span>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div class="chips-row" id="compras-filter-chips"></div>
+        <div id="compras-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="compras-form-container"></div>
+      </div>
+    </div>
+
+    <!-- 3. PENDIENTES -->
+    <div class="section-card" id="sec-pendientes">
+      <div class="sec-header" onclick="toggleSection('sec-pendientes')">
+        <div class="sec-title-wrap">
+          <span class="sec-icon" style="color:#34D399;">☑</span>
+          <span class="sec-title">PENDIENTES</span>
+          <span class="badge-count" id="pend-count">0</span>
+        </div>
+        <div class="header-right"><span class="chev">▼</span></div>
+      </div>
+
+      <div class="sec-body">
+        <div class="chips-row" id="pend-filter-chips"></div>
+        <div id="pend-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="pend-form-container"></div>
+      </div>
+    </div>
+
+    <!-- 4. GASTOS CORRIENTES -->
+    <div class="section-card" id="sec-gastos">
+      <div class="sec-header" onclick="toggleSection('sec-gastos')">
+        <div class="sec-title-wrap">
+          <span class="sec-icon" style="color:#38BDF8;">⚡</span>
+          <span class="sec-title">GASTOS CORRIENTES</span>
+        </div>
+        <div class="header-right">
+          <span id="gastos-total">Mes: S/ 0.00</span>
+          <span class="chev">▼</span>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div id="gastos-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="gastos-form-container"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE APPS SCRIPT:
-    const API_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxb-jrP8ZlDwbAEwCJeluatDxi5bLC8ywf6pFWuxqitK_5XXx6A5IwU14rI3vw6OnEw/exec';
 
     const DAYS = [
       { key: 'L', label: 'Lun' },
@@ -43,7 +617,17 @@
       document.getElementById('loader').style.display = on ? 'block' : 'none';
     }
 
+    function showApiWarning(msg) {
+      const box = document.getElementById('api-warning');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
     async function runServer(action, ...args) {
+      if (!API_URL || API_URL.includes('PEGA_AQUI')) {
+        showApiWarning('⚠️ Falta pegar tu URL /exec de Apps Script en API_URL dentro de index.html.');
+        return state;
+      }
       setLoading(true);
       try {
         const res = await fetch(API_URL, {
@@ -54,26 +638,24 @@
         const json = await res.json();
         setLoading(false);
         if (!json.ok) {
-          alert('Error: ' + json.error);
+          showApiWarning('Error del servidor: ' + json.error);
           throw new Error(json.error);
         }
+        document.getElementById('api-warning').style.display = 'none';
         return json.data;
       } catch (err) {
         setLoading(false);
-        alert('Error de conexión con Google Sheets: ' + err.message);
+        showApiWarning('No se pudo conectar con Google Sheets (' + err.message + '). Revisa que publicaste la Nueva Versión en Apps Script.');
         throw err;
       }
     }
 
     window.onload = async function() {
-      const authCard = document.getElementById('auth-card');
-      const btnLock = document.getElementById('btn-lock');
-      if (authCard) authCard.style.display = 'none';
-      if (btnLock) btnLock.style.display = 'none';
-      document.getElementById('main-app').style.display = 'flex';
-
-      state = await runServer('getAllData');
       renderAll();
+      try {
+        state = await runServer('getAllData');
+        renderAll();
+      } catch (e) {}
     };
 
     function toggleSection(id) { document.getElementById(id).classList.toggle('collapsed'); }
@@ -106,7 +688,6 @@
       renderGastos();
     }
 
-    /* ==================== 0. CALENDARIO ==================== */
     function renderCalendario() {
       document.getElementById('cal-count').textContent = state.calendario.length;
       const body = document.getElementById('cal-body');
@@ -123,7 +704,6 @@
       body.innerHTML = html || `<div class="label-muted">Aún no hay comidas programadas en Calendario.</div>`;
     }
 
-    /* ==================== 1. MENÚ ==================== */
     function renderMenu() {
       document.getElementById('menu-count').textContent = state.catalogo.length;
 
@@ -317,7 +897,6 @@
       renderAll();
     }
 
-    /* ==================== 2. COMPRAS ==================== */
     function renderCompras() {
       const pendingCount = state.compras.filter(c => !c.comprado).length;
       const total = state.compras.filter(c => !c.comprado).reduce((s, c) => s + Number(c.precio || 0), 0);
@@ -446,7 +1025,6 @@
       renderCompras();
     }
 
-    /* ==================== 3. PENDIENTES ==================== */
     function renderPendientes() {
       const openCount = state.pendientes.filter(p => !p.hecho).length;
       document.getElementById('pend-count').textContent = openCount;
@@ -549,7 +1127,6 @@
       renderPendientes();
     }
 
-    /* ==================== 4. GASTOS CORRIENTES ==================== */
     function renderGastos() {
       const total = state.gastos.reduce((s, g) => s + Number(g.monto || 0), 0);
       document.getElementById('gastos-total').textContent = `Mes: S/ ${total.toFixed(2)}`;
@@ -653,3 +1230,5 @@
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
   </script>
+</body>
+</html>
