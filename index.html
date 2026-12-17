@@ -573,9 +573,8 @@
     </div>
   </div>
 
+  <script src="db.js"></script>
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxb-jrP8ZlDwbAEwCJeluatDxi5bLC8ywf6pFWuxqitK_5XXx6A5IwU14rI3vw6OnEw/exec';
-
     const DAYS = [
       { key: 'L', label: 'Lun' },
       { key: 'M', label: 'Mar' },
@@ -621,29 +620,6 @@
       const box = document.getElementById('api-warning');
       box.textContent = msg;
       box.style.display = 'block';
-    }
-
-    async function runServer(action, ...args) {
-      setLoading(true);
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, args })
-        });
-        const json = await res.json();
-        setLoading(false);
-        if (!json.ok) {
-          showApiWarning('Error del servidor: ' + json.error);
-          throw new Error(json.error);
-        }
-        document.getElementById('api-warning').style.display = 'none';
-        return json.data;
-      } catch (err) {
-        setLoading(false);
-        showApiWarning('No se pudo conectar con Google Sheets (' + err.message + '). Revisa que publicaste la Nueva Versión en Apps Script.');
-        throw err;
-      }
     }
 
     window.onload = async function() {
