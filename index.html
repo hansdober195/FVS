@@ -10,12 +10,12 @@
   <style>
     :root {
       --bg: #000000;
-      --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(18, 20, 23, 0.82) 45%, rgba(10, 12, 16, 0.90) 100%);
-      --glass-inner: rgba(255, 255, 255, 0.035);
-      --glass-surface: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-border-soft: rgba(255, 255, 255, 0.07);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-card: linear-gradient(155deg, rgba(255,255,255,0.065) 0%, rgba(18,20,23,0.92) 45%, rgba(10,12,16,0.96) 100%);
+      --glass-inner: rgba(255,255,255,0.035);
+      --glass-surface: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.11);
+      --glass-border-soft: rgba(255,255,255,0.07);
+      --glass-highlight: inset 0 1px 0 rgba(255,255,255,0.14);
       --text: #FFFFFF;
       --sub: #D1D5DB;
       --muted: #9CA3AF;
@@ -28,16 +28,13 @@
       --font-title: 'Outfit', Helvetica, Arial, sans-serif;
       --font-body: Helvetica, Arial, sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 4%, rgba(56, 189, 248, 0.10), transparent 38%),
-        radial-gradient(circle at 88% 28%, rgba(245, 158, 11, 0.08), transparent 36%),
-        radial-gradient(circle at 20% 65%, rgba(168, 85, 247, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 92%, rgba(52, 211, 153, 0.07), transparent 38%);
+        radial-gradient(circle at 12% 4%, rgba(56,189,248,0.09), transparent 38%),
+        radial-gradient(circle at 88% 28%, rgba(245,158,11,0.07), transparent 36%),
+        radial-gradient(circle at 20% 65%, rgba(168,85,247,0.07), transparent 40%);
       color: var(--text);
       font-family: var(--font-body);
       padding: 12px;
@@ -47,417 +44,186 @@
       gap: 16px;
       min-height: 100vh;
     }
-
-    .app-wrap {
-      width: 100%;
-      max-width: 465px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding-bottom: 32px;
-    }
-
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 6px;
-    }
-    .brand-title {
-      font-family: var(--font-title);
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #FFFFFF;
-      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.18);
-    }
-
+    .app-wrap { width: 100%; max-width: 465px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px; }
+    .brand-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; }
+    .brand-title { font-family: var(--font-title); font-size: 24px; font-weight: 800; letter-spacing: 2px; color: #FFFFFF; }
     .section-card {
       background: var(--glass-card);
-      backdrop-filter: blur(8px) saturate(145%);
-      -webkit-backdrop-filter: blur(8px) saturate(145%);
       border-radius: 18px;
       padding: 18px 20px;
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 12px 32px rgba(0, 0, 0, 0.72);
+      box-shadow: var(--glass-highlight), 0 10px 26px rgba(0,0,0,0.7);
       display: flex;
       flex-direction: column;
       gap: 13px;
     }
-
-    .sec-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
-    }
+    .sec-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
     .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
     .sec-icon { font-size: 18px; }
     .sec-title { font-family: var(--font-title); font-size: 19.5px; font-weight: 700; letter-spacing: 0.6px; }
     .badge-count {
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight);
-      color: #D1D5DB;
-      font-size: 13.5px;
-      font-weight: 700;
-      min-width: 25px;
-      height: 25px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 7px;
+      background: var(--glass-surface); border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight);
+      color: #D1D5DB; font-size: 13.5px; font-weight: 700; min-width: 25px; height: 25px;
+      border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; padding: 0 7px;
     }
     .header-right { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #FFFFFF; }
-    .chev { color: var(--muted); font-size: 14px; transition: transform 0.18s; }
+    .chev { color: var(--muted); font-size: 14px; }
     .collapsed .chev { transform: rotate(-90deg); }
     .collapsed .sec-body { display: none; }
     .sec-body { display: flex; flex-direction: column; gap: 12px; }
-
     .label-caps { font-size: 13.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; }
     .label-sm { font-size: 13.5px; font-weight: 700; color: var(--sub); }
     .label-muted { font-size: 13.5px; color: var(--muted); }
-
     .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .day-btn {
-      background: var(--glass-surface);
-      color: var(--muted);
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-highlight);
-      border-radius: 9px;
-      height: 32px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      background: var(--glass-surface); color: var(--muted); border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-highlight); border-radius: 9px; height: 32px; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
     }
     .day-btn.has-items { color: #F3F4F6; }
-    .day-btn.active {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.75);
-      color: #FBBF24;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 12px rgba(245, 158, 11, 0.18);
-    }
+    .day-btn.active { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.75); color: #FBBF24; }
     .dot-amber { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--amber); display: inline-block; }
-
     .added-title { font-size: 13px; font-weight: 700; color: #FBBF24; letter-spacing: 0.5px; }
     .added-card {
-      background: var(--glass-inner);
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-highlight);
-      border-radius: 10px;
-      padding: 8px 10px 8px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--glass-inner); border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-highlight);
+      border-radius: 10px; padding: 8px 10px 8px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .added-text { display: flex; align-items: center; gap: 9px; font-size: 14px; color: #E5E7EB; line-height: 1.35; }
     .btn-del {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.28);
-      color: #FCA5A5;
-      border-radius: 7px;
-      width: 28px;
-      height: 26px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: rgba(239,68,68,0.14); border: 1px solid rgba(248,113,113,0.28); color: #FCA5A5;
+      border-radius: 7px; width: 28px; height: 26px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
-
     .search-input, .text-input {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
-      border-radius: 10px;
-      padding: 10px 13px;
-      color: #FFFFFF;
-      font-family: var(--font-body);
-      font-size: 15px;
-      outline: none;
+      width: 100%; background: rgba(0,0,0,0.45); border: 1px solid var(--glass-border); border-radius: 10px;
+      padding: 10px 13px; color: #FFFFFF; font-family: var(--font-body); font-size: 15px; outline: none;
     }
-    .text-input.sm { background: rgba(255, 255, 255, 0.05); border-radius: 9px; padding: 8px 12px; font-size: 14px; }
+    .text-input.sm { background: rgba(255,255,255,0.05); border-radius: 9px; padding: 8px 12px; font-size: 14px; }
     .search-input::placeholder, .text-input::placeholder { color: var(--dim); }
-    .search-input:focus, .text-input:focus { border-color: rgba(56, 189, 248, 0.6); }
-
+    .search-input:focus, .text-input:focus { border-color: rgba(56,189,248,0.6); }
     .chips-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
     .chip {
-      background: var(--glass-inner);
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-highlight);
-      color: var(--sub);
-      border-radius: 99px;
-      padding: 4px 11px;
-      font-size: 13px;
-      cursor: pointer;
+      background: var(--glass-inner); border: 1px solid var(--glass-border-soft); color: var(--sub);
+      border-radius: 99px; padding: 4px 11px; font-size: 13px; cursor: pointer;
     }
-    .chip.active-amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.8); color: #FBBF24; font-weight: 700; }
-    .chip.active-blue { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.8); color: var(--sky); font-weight: 700; }
-    .chip.active-purple { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.8); color: #E9D5FF; font-weight: 700; }
-    .chip.active-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.8); color: #6EE7B7; font-weight: 700; }
-
+    .chip.active-amber { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.8); color: #FBBF24; font-weight: 700; }
+    .chip.active-blue { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.8); color: var(--sky); font-weight: 700; }
+    .chip.active-purple { background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.8); color: #E9D5FF; font-weight: 700; }
+    .chip.active-green { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.8); color: #6EE7B7; font-weight: 700; }
     .catalog-scroll { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px; }
     .dish-item { padding: 9px 0; border-bottom: 1px solid var(--glass-border-soft); display: flex; flex-direction: column; gap: 10px; }
     .dish-item:last-child { border-bottom: none; }
-    .dish-item.expanded {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(56, 189, 248, 0.7);
-      box-shadow: var(--glass-highlight), 0 6px 20px rgba(0, 0, 0, 0.5);
-      border-radius: 13px;
-      padding: 13px;
-    }
+    .dish-item.expanded { background: rgba(255,255,255,0.045); border: 1px solid rgba(56,189,248,0.7); border-radius: 13px; padding: 13px; }
     .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .dish-name { font-size: 15.5px; font-weight: 700; color: #FFFFFF; }
     .tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
     .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
-    .tag-Pollo { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
-    .tag-Huevo { background: rgba(253, 230, 138, 0.14); color: #FDE68A; }
-    .tag-Cerdo { background: rgba(249, 168, 212, 0.14); color: #F9A8D4; }
-    .tag-Res { background: rgba(252, 165, 165, 0.14); color: #FCA5A5; }
-    .tag-Pescado { background: rgba(56, 189, 248, 0.15); color: #38BDF8; }
-    .tag-Embutido { background: rgba(253, 186, 116, 0.15); color: #FDBA74; }
+    .tag-Pollo { background: rgba(245,158,11,0.15); color: #FBBF24; }
+    .tag-Huevo { background: rgba(253,230,138,0.14); color: #FDE68A; }
+    .tag-Cerdo { background: rgba(249,168,212,0.14); color: #F9A8D4; }
+    .tag-Res { background: rgba(252,165,165,0.14); color: #FCA5A5; }
+    .tag-Pescado { background: rgba(56,189,248,0.15); color: #38BDF8; }
+    .tag-Embutido { background: rgba(253,186,116,0.15); color: #FDBA74; }
     .tag-tipo { background: var(--glass-surface); color: var(--sub); }
-
     .actions-inline { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .btn-edit { background: transparent; border: none; color: var(--muted); font-size: 17px; cursor: pointer; padding: 3px 5px; }
     .btn-add-sm {
-      background: rgba(37, 99, 235, 0.85);
-      border: 1px solid rgba(96, 165, 250, 0.4);
-      box-shadow: var(--glass-highlight);
-      color: #FFFFFF;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(37,99,235,0.85); border: 1px solid rgba(96,165,250,0.4); color: #FFFFFF;
+      border-radius: 8px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     .meal-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .meal-btn {
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight);
-      color: #FFFFFF;
-      border-radius: 10px;
-      height: 42px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--glass-surface); border: 1px solid var(--glass-border); color: #FFFFFF;
+      border-radius: 10px; height: 42px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .meal-btn:hover { background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #FBBF24; }
-
+    .meal-btn:hover { background: rgba(245,158,11,0.18); border-color: var(--amber); color: #FBBF24; }
     .dashed-bar {
-      background: var(--glass-inner);
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 10px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
+      background: var(--glass-inner); border: 1px dashed rgba(255,255,255,0.18); border-radius: 12px;
+      padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
     .dashed-bar span { font-size: 15px; font-weight: 700; color: var(--sub); }
     .plus-sq {
-      width: 44px;
-      height: 29px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: var(--glass-highlight);
-      color: #FFFFFF;
-      font-size: 19px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 44px; height: 29px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22);
+      color: #FFFFFF; font-size: 19px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-
     .item-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-highlight), 0 4px 14px rgba(0, 0, 0, 0.45);
-      border-radius: 13px;
-      padding: 12px 13px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.015) 100%);
+      border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-highlight); border-radius: 13px;
+      padding: 12px 13px; display: flex; align-items: center; gap: 12px;
     }
     .item-card.done { opacity: 0.65; }
     .chk-box {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1.6px solid var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      cursor: pointer;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
+      width: 22px; height: 22px; border-radius: 6px; border: 1.6px solid var(--muted); background: rgba(255,255,255,0.03);
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      color: #FFFFFF; font-size: 14px; font-weight: 700;
     }
     .chk-box.checked-blue { background: var(--blue); border-color: #60A5FA; }
     .chk-box.checked-green { background: #10B981; border-color: #6EE7B7; }
     .chk-box.checked-sky { background: #0EA5E9; border-color: #7DD3FC; }
-
     .thumb-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 9px;
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border-soft);
-      color: var(--muted);
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 9px; background: var(--glass-surface); border: 1px solid var(--glass-border-soft);
+      color: var(--muted); font-size: 11px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
     }
     .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
-
     .item-main { flex: 1; min-width: 0; }
     .item-title { font-size: 15px; font-weight: 700; color: #FFFFFF; word-break: break-word; line-height: 1.3; }
     .item-card.done .item-title { text-decoration: line-through; color: var(--muted); font-weight: 400; }
     .item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 4px; font-size: 13px; color: var(--muted); }
     .price-txt { color: #FBBF24; font-weight: 700; font-size: 13.5px; }
     .who-badge {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--sky);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      font-weight: 700;
+      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.3); color: var(--sky);
+      font-size: 11px; padding: 2px 8px; border-radius: 5px; font-weight: 700;
     }
-
     .btn-pag {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--sky);
-      border-radius: 7px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.35); color: var(--sky);
+      border-radius: 7px; padding: 5px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-pag.paid { background: var(--glass-surface); border-color: var(--glass-border-soft); color: var(--muted); }
-
     .inline-form {
-      background: rgba(12, 14, 18, 0.85);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 13px;
-      padding: 14px;
-      border: 1.2px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 8px 24px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: rgba(14,16,20,0.96); border-radius: 13px; padding: 14px; border: 1.2px solid var(--glass-border);
+      box-shadow: var(--glass-highlight); display: flex; flex-direction: column; gap: 10px;
     }
     .form-head { font-family: var(--font-title); display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; }
     .btn-close-txt { background: transparent; border: none; font-family: var(--font-body); font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .url-row { display: flex; gap: 8px; }
     .btn-fetch {
-      background: rgba(126, 34, 206, 0.9);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      box-shadow: var(--glass-highlight);
-      color: #FFFFFF;
-      border-radius: 9px;
-      padding: 0 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      background: rgba(126,34,206,0.9); border: 1px solid rgba(192,132,252,0.35); color: #FFFFFF;
+      border-radius: 9px; padding: 0 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .warn-box {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.65);
-      color: #FBBF24;
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 13px;
-      font-weight: 700;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.65); color: #FBBF24;
+      border-radius: 9px; padding: 8px 11px; font-size: 13px; font-weight: 700;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .seg-btn {
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-highlight);
-      color: var(--sub);
-      border-radius: 9px;
-      height: 33px;
-      font-size: 13.5px;
-      cursor: pointer;
+      background: var(--glass-surface); border: 1px solid var(--glass-border-soft); color: var(--sub);
+      border-radius: 9px; height: 33px; font-size: 13.5px; cursor: pointer;
     }
-    .seg-btn.active-blue { background: rgba(56, 189, 248, 0.16); border-color: var(--sky); color: var(--sky); font-weight: 700; }
-    .seg-btn.active-green { background: rgba(52, 211, 153, 0.16); border-color: var(--green); color: #6EE7B7; font-weight: 700; }
-
+    .seg-btn.active-blue { background: rgba(56,189,248,0.16); border-color: var(--sky); color: var(--sky); font-weight: 700; }
+    .seg-btn.active-green { background: rgba(52,211,153,0.16); border-color: var(--green); color: #6EE7B7; font-weight: 700; }
     .btn-primary {
-      width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: var(--glass-highlight);
-      border-radius: 10px;
-      height: 40px;
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; height: 40px;
+      color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .btn-cancel {
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight);
-      border-radius: 10px;
-      height: 40px;
-      color: var(--sub);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 10px;
+      height: 40px; color: var(--sub); font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .form-hint { font-size: 12.5px; color: var(--muted); }
-
     .cal-day-block {
-      background: var(--glass-inner);
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-highlight);
-      border-radius: 10px;
-      padding: 9px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      background: var(--glass-inner); border: 1px solid var(--glass-border-soft); border-radius: 10px;
+      padding: 9px 13px; display: flex; flex-direction: column; gap: 5px;
     }
     .cal-day-title { font-family: var(--font-title); font-size: 14.5px; font-weight: 700; color: var(--sky); }
     .cal-row { font-size: 13.5px; color: #E5E7EB; }
-
     #loader {
-      position: fixed;
-      top: 10px;
-      right: 14px;
-      background: rgba(16, 29, 54, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--sky);
-      color: var(--sky);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 99px;
-      display: none;
-      z-index: 99;
+      position: fixed; top: 10px; right: 14px; background: rgba(16,29,54,0.9); border: 1px solid var(--sky);
+      color: var(--sky); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; display: none; z-index: 99;
     }
   </style>
 </head>
 <body>
-  <div id="loader">Sincronizando...</div>
+  <div id="loader">Guardando...</div>
 
   <div class="app-wrap">
     <div class="brand-bar">
@@ -467,7 +233,6 @@
 
     <div id="api-warning" class="warn-box" style="display:none;"></div>
 
-    <!-- 0. CALENDARIO -->
     <div class="section-card" id="sec-cal">
       <div class="sec-header" onclick="toggleSection('sec-cal')">
         <div class="sec-title-wrap">
@@ -475,15 +240,11 @@
           <span class="sec-title">CALENDARIO</span>
           <span class="badge-count" id="cal-count">0</span>
         </div>
-        <div class="header-right">
-          <span style="color:var(--muted);font-size:14px;">Semana</span>
-          <span class="chev">▼</span>
-        </div>
+        <div class="header-right"><span style="color:var(--muted);font-size:14px;">Semana</span><span class="chev">▼</span></div>
       </div>
       <div class="sec-body" id="cal-body"></div>
     </div>
 
-    <!-- 1. MENÚ -->
     <div class="section-card" id="sec-menu">
       <div class="sec-header" onclick="toggleSection('sec-menu')">
         <div class="sec-title-wrap">
@@ -493,27 +254,20 @@
         </div>
         <div class="header-right"><span class="chev">▼</span></div>
       </div>
-
       <div class="sec-body">
         <div class="label-caps">DÍA BASE</div>
         <div class="days-strip" id="menu-days-strip"></div>
-
         <div class="added-title">YA AÑADIDO EN CALENDARIO</div>
         <div id="menu-added-list" style="display:flex;flex-direction:column;gap:7px;"></div>
-
         <input type="text" class="search-input" id="menu-search" placeholder="Buscar plato o ingrediente..." oninput="renderMenuCatalog()" />
-
         <div class="chips-row" id="menu-prot-chips"></div>
         <div class="chips-row" id="menu-tipo-chips"></div>
-
         <div class="label-caps" style="margin-top:3px;">PLATOS ELEGIBLES</div>
         <div class="catalog-scroll" id="menu-catalog-list"></div>
-
         <div id="menu-form-container"></div>
       </div>
     </div>
 
-    <!-- 2. COMPRAS -->
     <div class="section-card" id="sec-compras">
       <div class="sec-header" onclick="toggleSection('sec-compras')">
         <div class="sec-title-wrap">
@@ -521,12 +275,8 @@
           <span class="sec-title">COMPRAS</span>
           <span class="badge-count" id="compras-count">0</span>
         </div>
-        <div class="header-right">
-          <span id="compras-total">S/ 0.00</span>
-          <span class="chev">▼</span>
-        </div>
+        <div class="header-right"><span id="compras-total">S/ 0.00</span><span class="chev">▼</span></div>
       </div>
-
       <div class="sec-body">
         <div class="chips-row" id="compras-filter-chips"></div>
         <div id="compras-list" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -534,7 +284,6 @@
       </div>
     </div>
 
-    <!-- 3. PENDIENTES -->
     <div class="section-card" id="sec-pendientes">
       <div class="sec-header" onclick="toggleSection('sec-pendientes')">
         <div class="sec-title-wrap">
@@ -544,7 +293,6 @@
         </div>
         <div class="header-right"><span class="chev">▼</span></div>
       </div>
-
       <div class="sec-body">
         <div class="chips-row" id="pend-filter-chips"></div>
         <div id="pend-list" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -552,19 +300,14 @@
       </div>
     </div>
 
-    <!-- 4. GASTOS CORRIENTES -->
     <div class="section-card" id="sec-gastos">
       <div class="sec-header" onclick="toggleSection('sec-gastos')">
         <div class="sec-title-wrap">
           <span class="sec-icon" style="color:#38BDF8;">⚡</span>
           <span class="sec-title">GASTOS CORRIENTES</span>
         </div>
-        <div class="header-right">
-          <span id="gastos-total">Mes: S/ 0.00</span>
-          <span class="chev">▼</span>
-        </div>
+        <div class="header-right"><span id="gastos-total">Mes: S/ 0.00</span><span class="chev">▼</span></div>
       </div>
-
       <div class="sec-body">
         <div id="gastos-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         <div id="gastos-form-container"></div>
@@ -572,16 +315,11 @@
     </div>
   </div>
 
-  <script src="db.js"></script>
+  <script src="db.js?v=4"></script>
   <script>
     const DAYS = [
-      { key: 'L', label: 'Lun' },
-      { key: 'M', label: 'Mar' },
-      { key: 'X', label: 'Mié', display: 'M' },
-      { key: 'J', label: 'Jue' },
-      { key: 'V', label: 'Vie' },
-      { key: 'S', label: 'Sáb' },
-      { key: 'D', label: 'Dom' }
+      { key: 'L', label: 'Lun' }, { key: 'M', label: 'Mar' }, { key: 'X', label: 'Mié', display: 'M' },
+      { key: 'J', label: 'Jue' }, { key: 'V', label: 'Vie' }, { key: 'S', label: 'Sáb' }, { key: 'D', label: 'Dom' }
     ];
     const PROTEINS = ['Todo', 'Pollo', 'Cerdo', 'Res', 'Pescado', 'Huevo', 'Embutido'];
     const TIPOS = ['Todo', 'Hacer', 'Comprar'];
@@ -589,151 +327,82 @@
     const ASSIGN_PEOPLE = ['Papá', 'Mamá', 'Hijo'];
 
     let state = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
-
     let ui = {
-      selectedDay: 'J',
-      menuProts: ['Todo'],
-      menuTipo: 'Todo',
-      expandedDishId: null,
-      menuFormOpen: false,
-      editingPlato: null,
-
-      comprasFilter: 'Todos',
-      comprasFormOpen: false,
-      editingCompra: null,
-      urlFetchFailed: false,
-
-      pendFilter: 'Todos',
-      pendFormOpen: false,
-      editingPend: null,
-
-      gastoFormOpen: false,
-      editingGasto: null
+      selectedDay: 'J', menuProts: ['Todo'], menuTipo: 'Todo', expandedDishId: null, menuFormOpen: false, editingPlato: null,
+      comprasFilter: 'Todos', comprasFormOpen: false, editingCompra: null, urlFetchFailed: false,
+      pendFilter: 'Todos', pendFormOpen: false, editingPend: null,
+      gastoFormOpen: false, editingGasto: null
     };
 
-    function setLoading(on) {
-      document.getElementById('loader').style.display = on ? 'block' : 'none';
-    }
-
-    function showApiWarning(msg) {
-      const box = document.getElementById('api-warning');
-      box.textContent = msg;
-      box.style.display = 'block';
+    function setLoading(on) { document.getElementById('loader').style.display = on ? 'block' : 'none'; }
+    function showApiWarning(msg) { const b = document.getElementById('api-warning'); b.textContent = msg; b.style.display = 'block'; }
+    function upsertLocalItem(list, item) {
+      const i = list.findIndex(x => String(x.id) === String(item.id));
+      if (i >= 0) list[i] = item; else list.push(item);
     }
 
     window.onload = async function() {
       renderAll();
-      try {
-        state = await runServer('getAllData');
-        renderAll();
-      } catch (e) {}
+      try { state = await runServer('getAllData'); renderAll(); } catch (e) {}
     };
 
     function toggleSection(id) { document.getElementById(id).classList.toggle('collapsed'); }
-
-    function todayDDMMYYYY(offsetDays = 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      return `${dd}/${mm}/${d.getFullYear()}`;
+    function todayDDMMYYYY(offset = 0) {
+      const d = new Date(); d.setDate(d.getDate() + offset);
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
     }
+    function toIsoDate(s) { const p = (s || '').split('/'); return p.length === 3 ? `${p[2]}-${p[1]}-${p[0]}` : ''; }
+    function fromIsoDate(iso) { const p = (iso || '').split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : todayDDMMYYYY(); }
 
-    function toIsoDate(ddmmyyyy) {
-      const p = (ddmmyyyy || '').split('/');
-      if (p.length !== 3) return '';
-      return `${p[2]}-${p[1]}-${p[0]}`;
-    }
-
-    function fromIsoDate(iso) {
-      const p = (iso || '').split('-');
-      if (p.length !== 3) return todayDDMMYYYY();
-      return `${p[2]}/${p[1]}/${p[0]}`;
-    }
-
-    function renderAll() {
-      renderCalendario();
-      renderMenu();
-      renderCompras();
-      renderPendientes();
-      renderGastos();
-    }
+    function renderAll() { renderCalendario(); renderMenu(); renderCompras(); renderPendientes(); renderGastos(); }
 
     function renderCalendario() {
       document.getElementById('cal-count').textContent = state.calendario.length;
-      const body = document.getElementById('cal-body');
       let html = '';
       DAYS.forEach(d => {
         const meals = state.calendario.filter(c => c.dia === d.key);
         if (meals.length) {
-          html += `<div class="cal-day-block">
-            <div class="cal-day-title">${d.label}</div>
-            ${meals.map(m => `<div class="cal-row">• <b>${m.comida}:</b> ${esc(m.platoNombre)}</div>`).join('')}
-          </div>`;
+          html += `<div class="cal-day-block"><div class="cal-day-title">${d.label}</div>` +
+            meals.map(m => `<div class="cal-row">• <b>${m.comida}:</b> ${esc(m.platoNombre)}</div>`).join('') + `</div>`;
         }
       });
-      body.innerHTML = html || `<div class="label-muted">Aún no hay comidas programadas en Calendario.</div>`;
+      document.getElementById('cal-body').innerHTML = html || `<div class="label-muted">Aún no hay comidas programadas en Calendario.</div>`;
     }
 
     function renderMenu() {
       document.getElementById('menu-count').textContent = state.catalogo.length;
-
       document.getElementById('menu-days-strip').innerHTML = DAYS.map(d => {
         const has = state.calendario.some(c => c.dia === d.key);
-        const active = ui.selectedDay === d.key;
-        return `<button class="day-btn ${has ? 'has-items' : ''} ${active ? 'active' : ''}" onclick="selectBaseDay('${d.key}')">
-          ${d.display || d.key}${has ? '<span class="dot-amber"></span>' : ''}
-        </button>`;
+        return `<button class="day-btn ${has ? 'has-items' : ''} ${ui.selectedDay === d.key ? 'active' : ''}" onclick="selectBaseDay('${d.key}')">${d.display || d.key}${has ? '<span class="dot-amber"></span>' : ''}</button>`;
       }).join('');
 
-      const addedList = document.getElementById('menu-added-list');
-      addedList.innerHTML = state.calendario.length === 0
+      document.getElementById('menu-added-list').innerHTML = state.calendario.length === 0
         ? `<div class="label-muted">Nada añadido todavía.</div>`
         : state.calendario.map(c => {
             const dayObj = DAYS.find(d => d.key === c.dia) || { label: c.dia };
-            return `<div class="added-card">
-              <div class="added-text">
-                <span class="dot-amber" style="width:7.5px;height:7.5px;flex-shrink:0;"></span>
-                <span>${dayObj.label} · ${c.comida}: ${esc(c.platoNombre)}</span>
-              </div>
-              <button class="btn-del" onclick="removeCalMeal('${c.id}')" title="Quitar">✕</button>
-            </div>`;
+            return `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:7.5px;height:7.5px;flex-shrink:0;"></span><span>${dayObj.label} · ${c.comida}: ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`;
           }).join('');
 
-      document.getElementById('menu-prot-chips').innerHTML =
-        `<span class="label-muted">Proteína:</span>` + PROTEINS.map(p => {
-          const active = ui.menuProts.includes(p);
-          return `<button class="chip ${active ? 'active-amber' : ''}" onclick="toggleProtFilter('${p}')">${p}</button>`;
-        }).join('');
-
-      document.getElementById('menu-tipo-chips').innerHTML =
-        `<span class="label-muted">Tipo:</span>` + TIPOS.map(t => {
-          const active = ui.menuTipo === t;
-          return `<button class="chip ${active ? 'active-blue' : ''}" onclick="setTipoFilter('${t}')">${t}</button>`;
-        }).join('');
+      document.getElementById('menu-prot-chips').innerHTML = `<span class="label-muted">Proteína:</span>` + PROTEINS.map(p =>
+        `<button class="chip ${ui.menuProts.includes(p) ? 'active-amber' : ''}" onclick="toggleProtFilter('${p}')">${p}</button>`).join('');
+      document.getElementById('menu-tipo-chips').innerHTML = `<span class="label-muted">Tipo:</span>` + TIPOS.map(t =>
+        `<button class="chip ${ui.menuTipo === t ? 'active-blue' : ''}" onclick="setTipoFilter('${t}')">${t}</button>`).join('');
 
       renderMenuCatalog();
       renderMenuForm();
     }
 
-    function selectBaseDay(dayKey) { ui.selectedDay = dayKey; renderMenu(); }
-
+    function selectBaseDay(k) { ui.selectedDay = k; renderMenu(); }
     function toggleProtFilter(prot) {
-      if (prot === 'Todo') {
-        ui.menuProts = ['Todo'];
-      } else {
+      if (prot === 'Todo') ui.menuProts = ['Todo'];
+      else {
         ui.menuProts = ui.menuProts.filter(p => p !== 'Todo');
-        if (ui.menuProts.includes(prot)) {
-          ui.menuProts = ui.menuProts.filter(p => p !== prot);
-          if (ui.menuProts.length === 0) ui.menuProts = ['Todo'];
-        } else {
-          ui.menuProts.push(prot);
-        }
+        ui.menuProts = ui.menuProts.includes(prot) ? ui.menuProts.filter(p => p !== prot) : [...ui.menuProts, prot];
+        if (!ui.menuProts.length) ui.menuProts = ['Todo'];
       }
       renderMenu();
     }
-
-    function setTipoFilter(tipo) { ui.menuTipo = tipo; renderMenu(); }
+    function setTipoFilter(t) { ui.menuTipo = t; renderMenu(); }
 
     function renderMenuCatalog() {
       const q = (document.getElementById('menu-search').value || '').toLowerCase().trim();
@@ -745,107 +414,74 @@
       });
 
       document.getElementById('menu-catalog-list').innerHTML = filtered.map(p => {
-        const isExp = ui.expandedDishId === p.id;
+        const isExp = String(ui.expandedDishId) === String(p.id);
         return `<div class="dish-item ${isExp ? 'expanded' : ''}">
           <div class="dish-top">
-            <div>
-              <div class="dish-name">${esc(p.nombre)}</div>
-              <div class="tags-row">
-                ${p.proteinas.map(pr => `<span class="tag tag-${pr}">${pr}</span>`).join('')}
-                ${(p.tipos || []).map(tp => `<span class="tag tag-tipo">${tp}</span>`).join('')}
-              </div>
+            <div><div class="dish-name">${esc(p.nombre)}</div>
+              <div class="tags-row">${p.proteinas.map(pr => `<span class="tag tag-${pr}">${pr}</span>`).join('')}${(p.tipos || []).map(tp => `<span class="tag tag-tipo">${tp}</span>`).join('')}</div>
             </div>
-            ${isExp ? `
-              <button class="btn-close-txt" style="color:var(--muted)" onclick="expandDish(null)">✕</button>
-            ` : `
-              <div class="actions-inline">
-                <button class="btn-edit" onclick="openPlatoForm('${p.id}')">✎</button>
-                <button class="btn-add-sm" onclick="expandDish('${p.id}')">+ Añadir</button>
-              </div>
-            `}
+            ${isExp ? `<button class="btn-close-txt" style="color:var(--muted)" onclick="expandDish(null)">✕</button>` :
+              `<div class="actions-inline"><button class="btn-edit" onclick="openPlatoForm('${p.id}')">✎</button><button class="btn-add-sm" onclick="expandDish('${p.id}')">+ Añadir</button></div>`}
           </div>
-          ${isExp ? `
-            <div class="meal-btns">
-              <button class="meal-btn" onclick="addMealToDay('${p.id}', 'Desayuno')">Desayuno</button>
-              <button class="meal-btn" onclick="addMealToDay('${p.id}', 'Almuerzo')">Almuerzo</button>
-              <button class="meal-btn" onclick="addMealToDay('${p.id}', 'Cena')">Cena</button>
-            </div>
-          ` : ''}
+          ${isExp ? `<div class="meal-btns">
+            <button class="meal-btn" onclick="addMealToDay('${p.id}','Desayuno')">Desayuno</button>
+            <button class="meal-btn" onclick="addMealToDay('${p.id}','Almuerzo')">Almuerzo</button>
+            <button class="meal-btn" onclick="addMealToDay('${p.id}','Cena')">Cena</button>
+          </div>` : ''}
         </div>`;
       }).join('') || `<div class="label-muted">No hay platos con ese filtro.</div>`;
     }
 
     function expandDish(id) { ui.expandedDishId = id; renderMenuCatalog(); }
 
-    async function addMealToDay(platoId, comida) {
-      const plato = state.catalogo.find(p => p.id === platoId);
+    function addMealToDay(platoId, comida) {
+      const plato = state.catalogo.find(p => String(p.id) === String(platoId));
       if (!plato) return;
+      const id = 'cal_' + Date.now();
       ui.expandedDishId = null;
-      state = await runServer('addMenuToCalendar', ui.selectedDay, comida, plato.id, plato.nombre);
+      state.calendario.push({ id, dia: ui.selectedDay, comida, platoId: plato.id, platoNombre: plato.nombre });
       renderAll();
+      runServer('addMenuToCalendar', ui.selectedDay, comida, plato.id, plato.nombre, id).catch(() => {});
     }
 
-    async function removeCalMeal(id) {
-      state = await runServer('removeMenuFromCalendar', id);
+    function removeCalMeal(id) {
+      state.calendario = state.calendario.filter(x => String(x.id) !== String(id));
       renderAll();
+      runServer('removeMenuFromCalendar', id).catch(() => {});
     }
 
     function openPlatoForm(id = null) {
       ui.menuFormOpen = true;
       if (id) {
-        const p = state.catalogo.find(x => x.id === id);
+        const p = state.catalogo.find(x => String(x.id) === String(id));
         ui.editingPlato = { ...p, proteinas: [...p.proteinas], tipos: [...(p.tipos || ['Hacer'])] };
-      } else {
-        ui.editingPlato = { id: '', nombre: '', proteinas: ['Pollo'], tipos: ['Hacer'] };
-      }
+      } else ui.editingPlato = { id: '', nombre: '', proteinas: ['Pollo'], tipos: ['Hacer'] };
       renderMenuForm();
     }
-
     function closePlatoForm() { ui.menuFormOpen = false; ui.editingPlato = null; renderMenuForm(); }
-
-    function togglePlatoFormProt(prot) {
-      const arr = ui.editingPlato.proteinas;
-      ui.editingPlato.proteinas = arr.includes(prot) ? arr.filter(x => x !== prot) : [...arr, prot];
+    function togglePlatoFormProt(pr) {
+      const a = ui.editingPlato.proteinas;
+      ui.editingPlato.proteinas = a.includes(pr) ? a.filter(x => x !== pr) : [...a, pr];
       renderMenuForm();
     }
-
-    function togglePlatoFormTipo(tipo) {
-      const arr = ui.editingPlato.tipos;
-      if (arr.includes(tipo)) {
-        if (arr.length > 1) ui.editingPlato.tipos = arr.filter(x => x !== tipo);
-      } else {
-        ui.editingPlato.tipos = [...arr, tipo];
-      }
+    function togglePlatoFormTipo(t) {
+      const a = ui.editingPlato.tipos;
+      if (a.includes(t)) { if (a.length > 1) ui.editingPlato.tipos = a.filter(x => x !== t); }
+      else ui.editingPlato.tipos = [...a, t];
       renderMenuForm();
     }
 
     function renderMenuForm() {
       const box = document.getElementById('menu-form-container');
-      if (!ui.menuFormOpen) {
-        box.innerHTML = `<div class="dashed-bar" onclick="openPlatoForm()">
-          <span>+ Crear plato o editar catálogo</span>
-        </div>`;
-        return;
-      }
+      if (!ui.menuFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPlatoForm()"><span>+ Crear plato o editar catálogo</span></div>`; return; }
       const p = ui.editingPlato;
       box.innerHTML = `<div class="inline-form" style="border-color:rgba(245,158,11,0.7);">
-        <div class="form-head">
-          <span>${p.id ? 'Editar plato' : '+ Nuevo plato'}</span>
-          <button class="btn-close-txt" style="color:#FBBF24;" onclick="closePlatoForm()">Cerrar ▲</button>
-        </div>
+        <div class="form-head"><span>${p.id ? 'Editar plato' : '+ Nuevo plato'}</span><button class="btn-close-txt" style="color:#FBBF24;" onclick="closePlatoForm()">Cerrar ▲</button></div>
         <input type="text" id="plato-nombre-inp" class="text-input sm" placeholder="Nombre del plato" value="${esc(p.nombre)}" oninput="ui.editingPlato.nombre=this.value" />
         <div class="label-sm">Proteínas (múltiple):</div>
-        <div class="chips-row">
-          ${PROTEINS.filter(x => x !== 'Todo').map(pr => `
-            <button class="chip ${p.proteinas.includes(pr) ? 'active-amber' : ''}" onclick="togglePlatoFormProt('${pr}')">${pr}</button>
-          `).join('')}
-        </div>
+        <div class="chips-row">${PROTEINS.filter(x => x !== 'Todo').map(pr => `<button class="chip ${p.proteinas.includes(pr) ? 'active-amber' : ''}" onclick="togglePlatoFormProt('${pr}')">${pr}</button>`).join('')}</div>
         <div class="label-sm">Tipo:</div>
-        <div class="chips-row">
-          ${['Hacer', 'Comprar'].map(t => `
-            <button class="chip ${(p.tipos || []).includes(t) ? 'active-blue' : ''}" onclick="togglePlatoFormTipo('${t}')">${t}</button>
-          `).join('')}
-        </div>
+        <div class="chips-row">${['Hacer','Comprar'].map(t => `<button class="chip ${(p.tipos || []).includes(t) ? 'active-blue' : ''}" onclick="togglePlatoFormTipo('${t}')">${t}</button>`).join('')}</div>
         <div style="display:flex;gap:10px;margin-top:4px;">
           ${p.id ? `<button class="btn-cancel" style="padding:0 15px;color:#FCA5A5;background:rgba(239,68,68,0.14);border-color:rgba(248,113,113,0.3);" onclick="deleteCurrentPlato('${p.id}')">Eliminar</button>` : ''}
           <button class="btn-primary" style="background:rgba(37,99,235,0.9);" onclick="submitPlato()">Guardar plato</button>
@@ -853,120 +489,74 @@
       </div>`;
     }
 
-    async function submitPlato() {
+    function submitPlato() {
       const nombre = (document.getElementById('plato-nombre-inp').value || '').trim();
       if (!nombre) return alert('Escribe el nombre del plato.');
-      ui.editingPlato.nombre = nombre;
-      state = await runServer('savePlato', ui.editingPlato);
-      closePlatoForm();
-      renderAll();
+      const item = { ...ui.editingPlato, id: ui.editingPlato.id || ('pl_' + Date.now()), nombre };
+      upsertLocalItem(state.catalogo, item);
+      closePlatoForm(); renderAll();
+      runServer('savePlato', item).catch(() => {});
     }
 
-    async function deleteCurrentPlato(id) {
-      state = await runServer('deletePlato', id);
-      closePlatoForm();
-      renderAll();
+    function deleteCurrentPlato(id) {
+      state.catalogo = state.catalogo.filter(x => String(x.id) !== String(id));
+      closePlatoForm(); renderAll();
+      runServer('deletePlato', id).catch(() => {});
     }
 
     function renderCompras() {
-      const pendingCount = state.compras.filter(c => !c.comprado).length;
-      const total = state.compras.filter(c => !c.comprado).reduce((s, c) => s + Number(c.precio || 0), 0);
-      document.getElementById('compras-count').textContent = pendingCount;
-      document.getElementById('compras-total').textContent = `S/ ${total.toFixed(2)}`;
-
-      document.getElementById('compras-filter-chips').innerHTML =
-        `<span class="label-muted">Quién compra:</span>` + PEOPLE.map(p => `
-          <button class="chip ${ui.comprasFilter === p ? 'active-purple' : ''}" onclick="setComprasFilter('${p}')">${p}</button>
-        `).join('');
+      const pending = state.compras.filter(c => !c.comprado);
+      document.getElementById('compras-count').textContent = pending.length;
+      document.getElementById('compras-total').textContent = `S/ ${pending.reduce((s,c) => s + Number(c.precio || 0), 0).toFixed(2)}`;
+      document.getElementById('compras-filter-chips').innerHTML = `<span class="label-muted">Quién compra:</span>` + PEOPLE.map(p =>
+        `<button class="chip ${ui.comprasFilter === p ? 'active-purple' : ''}" onclick="setComprasFilter('${p}')">${p}</button>`).join('');
 
       const filtered = state.compras.filter(c => ui.comprasFilter === 'Todos' || c.quien === ui.comprasFilter);
       document.getElementById('compras-list').innerHTML = filtered.map(c => `
         <div class="item-card ${c.comprado ? 'done' : ''}">
-          <button class="chk-box ${c.comprado ? 'checked-blue' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">
-            ${c.comprado ? '✓' : ''}
-          </button>
-          <div class="thumb-box">
-            ${c.imagen ? `<img src="${esc(c.imagen)}" alt="IMG" />` : 'IMG'}
-          </div>
+          <button class="chk-box ${c.comprado ? 'checked-blue' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">${c.comprado ? '✓' : ''}</button>
+          <div class="thumb-box">${c.imagen ? `<img src="${esc(c.imagen)}" alt="IMG" />` : 'IMG'}</div>
           <div class="item-main">
             <div class="item-title">${esc(c.nombre)}</div>
-            <div class="item-meta">
-              <span class="price-txt">S/ ${Number(c.precio).toFixed(2)}</span>
-              ${c.comprado
-                ? `<span>· ${c.quien} (Comprado)</span>`
-                : `<span class="who-badge">${c.quien}</span>`
-              }
-            </div>
+            <div class="item-meta"><span class="price-txt">S/ ${Number(c.precio).toFixed(2)}</span>${c.comprado ? `<span>· ${c.quien} (Comprado)</span>` : `<span class="who-badge">${c.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openCompraForm('${c.id}')">✎</button>
           <button class="btn-del" onclick="onDeleteCompra('${c.id}')">✕</button>
-        </div>
-      `).join('') || `<div class="label-muted">Sin compras en esta vista.</div>`;
-
+        </div>`).join('') || `<div class="label-muted">Sin compras en esta vista.</div>`;
       renderCompraForm();
     }
 
     function setComprasFilter(p) { ui.comprasFilter = p; renderCompras(); }
-
-    async function onToggleCompra(id, val) {
-      state = await runServer('toggleCompra', id, val);
+    function onToggleCompra(id, val) {
+      const it = state.compras.find(x => String(x.id) === String(id));
+      if (it) it.comprado = val;
       renderCompras();
+      runServer('toggleCompra', id, val).catch(() => {});
     }
-
-    async function onDeleteCompra(id) {
-      state = await runServer('deleteCompra', id);
+    function onDeleteCompra(id) {
+      state.compras = state.compras.filter(x => String(x.id) !== String(id));
       renderCompras();
+      runServer('deleteCompra', id).catch(() => {});
     }
-
     function openCompraForm(id = null) {
-      ui.comprasFormOpen = true;
-      ui.urlFetchFailed = false;
-      if (id) {
-        const c = state.compras.find(x => x.id === id);
-        ui.editingCompra = { ...c };
-      } else {
-        ui.editingCompra = { id: '', nombre: '', precio: '', quien: 'Papá', comprado: false, url: '', imagen: '' };
-      }
+      ui.comprasFormOpen = true; ui.urlFetchFailed = false;
+      ui.editingCompra = id ? { ...state.compras.find(x => String(x.id) === String(id)) } : { id: '', nombre: '', precio: '', quien: 'Papá', comprado: false, url: '', imagen: '' };
       renderCompraForm();
     }
-
-    function closeCompraForm() {
-      ui.comprasFormOpen = false;
-      ui.editingCompra = null;
-      ui.urlFetchFailed = false;
-      renderCompraForm();
-    }
+    function closeCompraForm() { ui.comprasFormOpen = false; ui.editingCompra = null; ui.urlFetchFailed = false; renderCompraForm(); }
 
     function renderCompraForm() {
       const box = document.getElementById('compras-form-container');
-      if (!ui.comprasFormOpen) {
-        box.innerHTML = `<div class="dashed-bar" onclick="openCompraForm()">
-          <span>Añadir compra</span>
-          <button class="plus-sq" style="background:rgba(126,34,206,0.9);">+</button>
-        </div>`;
-        return;
-      }
+      if (!ui.comprasFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openCompraForm()"><span>Añadir compra</span><button class="plus-sq" style="background:rgba(126,34,206,0.9);">+</button></div>`; return; }
       const c = ui.editingCompra;
       box.innerHTML = `<div class="inline-form" style="border-color:rgba(168,85,247,0.75);">
-        <div class="form-head">
-          <span>${c.id ? '✎ Editar compra' : '+ Nueva compra por URL'}</span>
-          <button class="btn-close-txt" style="color:#E9D5FF;" onclick="closeCompraForm()">Cerrar ▲</button>
-        </div>
-        <div class="url-row">
-          <input type="text" id="cmp-url" class="text-input sm" placeholder="https://tienda.ejemplo.com/producto..." value="${esc(c.url)}" oninput="ui.editingCompra.url=this.value" />
-          <button class="btn-fetch" onclick="onFetchUrl()">Fetchear</button>
-        </div>
+        <div class="form-head"><span>${c.id ? '✎ Editar compra' : '+ Nueva compra por URL'}</span><button class="btn-close-txt" style="color:#E9D5FF;" onclick="closeCompraForm()">Cerrar ▲</button></div>
+        <div class="url-row"><input type="text" id="cmp-url" class="text-input sm" placeholder="https://tienda.ejemplo.com/producto..." value="${esc(c.url)}" oninput="ui.editingCompra.url=this.value" /><button class="btn-fetch" onclick="onFetchUrl()">Fetchear</button></div>
         ${ui.urlFetchFailed ? `<div class="warn-box">No logré leer la URL — introduce tú el dato</div>` : ''}
-        <div class="label-sm">Nombre del producto</div>
-        <input type="text" id="cmp-nombre" class="text-input sm" placeholder="Ej. Mochila escolar" value="${esc(c.nombre)}" oninput="ui.editingCompra.nombre=this.value" />
-        <div class="label-sm">Precio (S/)</div>
-        <input type="number" step="0.01" id="cmp-precio" class="text-input sm" placeholder="S/ 0.00" value="${c.precio}" oninput="ui.editingCompra.precio=this.value" />
+        <div class="label-sm">Nombre del producto</div><input type="text" id="cmp-nombre" class="text-input sm" placeholder="Ej. Mochila escolar" value="${esc(c.nombre)}" oninput="ui.editingCompra.nombre=this.value" />
+        <div class="label-sm">Precio (S/)</div><input type="number" step="0.01" id="cmp-precio" class="text-input sm" placeholder="S/ 0.00" value="${c.precio}" oninput="ui.editingCompra.precio=this.value" />
         <div class="label-sm">Quién lo compra:</div>
-        <div class="seg-3">
-          ${ASSIGN_PEOPLE.map(p => `
-            <button class="seg-btn ${c.quien === p ? 'active-blue' : ''}" onclick="ui.editingCompra.quien='${p}';renderCompraForm()">${p}</button>
-          `).join('')}
-        </div>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(p => `<button class="seg-btn ${c.quien === p ? 'active-blue' : ''}" onclick="ui.editingCompra.quien='${p}';renderCompraForm()">${p}</button>`).join('')}</div>
         <button class="btn-primary" style="background:rgba(37,99,235,0.9);margin-top:4px;" onclick="submitCompra()">Guardar en Compras</button>
       </div>`;
     }
@@ -975,104 +565,65 @@
       const url = (document.getElementById('cmp-url').value || '').trim();
       ui.editingCompra.url = url;
       const res = await runServer('fetchUrlMetadata', url);
-      if (res && res.success) {
-        ui.urlFetchFailed = false;
-        ui.editingCompra.nombre = res.nombre || '';
-        ui.editingCompra.precio = res.precio || '';
-        ui.editingCompra.imagen = res.imagen || '';
-      } else {
-        ui.urlFetchFailed = true;
-      }
+      if (res && res.success) { ui.urlFetchFailed = false; ui.editingCompra.nombre = res.nombre || ''; ui.editingCompra.precio = res.precio || ''; ui.editingCompra.imagen = res.imagen || ''; }
+      else ui.urlFetchFailed = true;
       renderCompraForm();
     }
 
-    async function submitCompra() {
+    function submitCompra() {
       const nombre = (document.getElementById('cmp-nombre').value || '').trim();
       if (!nombre) return alert('Introduce el nombre del producto.');
-      ui.editingCompra.nombre = nombre;
-      ui.editingCompra.precio = document.getElementById('cmp-precio').value || 0;
-      state = await runServer('saveCompra', ui.editingCompra);
-      closeCompraForm();
-      renderCompras();
+      const item = { ...ui.editingCompra, id: ui.editingCompra.id || ('cmp_' + Date.now()), nombre, precio: Number(document.getElementById('cmp-precio').value) || 0 };
+      upsertLocalItem(state.compras, item);
+      closeCompraForm(); renderCompras();
+      runServer('saveCompra', item).catch(() => {});
     }
 
     function renderPendientes() {
-      const openCount = state.pendientes.filter(p => !p.hecho).length;
-      document.getElementById('pend-count').textContent = openCount;
-
-      document.getElementById('pend-filter-chips').innerHTML =
-        `<span class="label-muted">Quién lo hace:</span>` + PEOPLE.map(p => `
-          <button class="chip ${ui.pendFilter === p ? 'active-green' : ''}" onclick="setPendFilter('${p}')">${p}</button>
-        `).join('');
+      document.getElementById('pend-count').textContent = state.pendientes.filter(p => !p.hecho).length;
+      document.getElementById('pend-filter-chips').innerHTML = `<span class="label-muted">Quién lo hace:</span>` + PEOPLE.map(p =>
+        `<button class="chip ${ui.pendFilter === p ? 'active-green' : ''}" onclick="setPendFilter('${p}')">${p}</button>`).join('');
 
       const filtered = state.pendientes.filter(p => ui.pendFilter === 'Todos' || p.quien === ui.pendFilter);
       document.getElementById('pend-list').innerHTML = filtered.map(p => `
         <div class="item-card ${p.hecho ? 'done' : ''}">
-          <button class="chk-box ${p.hecho ? 'checked-green' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})">
-            ${p.hecho ? '✓' : ''}
-          </button>
+          <button class="chk-box ${p.hecho ? 'checked-green' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})">${p.hecho ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(p.titulo)}</div>
-            <div class="item-meta">
-              ${p.hecho
-                ? `<span>${p.quien} (Hecho) · ${esc(p.fecha)}</span>`
-                : `<span class="who-badge">${p.quien}</span><span>📅 ${esc(p.fecha)}</span>`
-              }
-            </div>
+            <div class="item-meta">${p.hecho ? `<span>${p.quien} (Hecho) · ${esc(p.fecha)}</span>` : `<span class="who-badge">${p.quien}</span><span>📅 ${esc(p.fecha)}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openPendForm('${p.id}')">✎</button>
           <button class="btn-del" onclick="onDeletePendiente('${p.id}')">✕</button>
-        </div>
-      `).join('') || `<div class="label-muted">Sin pendientes en esta vista.</div>`;
-
+        </div>`).join('') || `<div class="label-muted">Sin pendientes en esta vista.</div>`;
       renderPendForm();
     }
 
     function setPendFilter(p) { ui.pendFilter = p; renderPendientes(); }
-
-    async function onTogglePendiente(id, val) {
-      state = await runServer('togglePendiente', id, val);
+    function onTogglePendiente(id, val) {
+      const it = state.pendientes.find(x => String(x.id) === String(id));
+      if (it) it.hecho = val;
       renderPendientes();
+      runServer('togglePendiente', id, val).catch(() => {});
     }
-
-    async function onDeletePendiente(id) {
-      state = await runServer('deletePendiente', id);
+    function onDeletePendiente(id) {
+      state.pendientes = state.pendientes.filter(x => String(x.id) !== String(id));
       renderPendientes();
+      runServer('deletePendiente', id).catch(() => {});
     }
-
     function openPendForm(id = null) {
       ui.pendFormOpen = true;
-      if (id) {
-        const p = state.pendientes.find(x => x.id === id);
-        ui.editingPend = { ...p };
-      } else {
-        ui.editingPend = { id: '', titulo: '', fecha: todayDDMMYYYY(0), quien: 'Papá', hecho: false };
-      }
+      ui.editingPend = id ? { ...state.pendientes.find(x => String(x.id) === String(id)) } : { id: '', titulo: '', fecha: todayDDMMYYYY(0), quien: 'Papá', hecho: false };
       renderPendForm();
     }
-
     function closePendForm() { ui.pendFormOpen = false; ui.editingPend = null; renderPendForm(); }
 
     function renderPendForm() {
       const box = document.getElementById('pend-form-container');
-      if (!ui.pendFormOpen) {
-        box.innerHTML = `<div class="dashed-bar" onclick="openPendForm()">
-          <span>Añadir pendiente</span>
-          <button class="plus-sq" style="background:rgba(5,150,105,0.9);">+</button>
-        </div>`;
-        return;
-      }
-      const p = ui.editingPend;
-      const hoy = todayDDMMYYYY(0);
-      const manana = todayDDMMYYYY(1);
-
+      if (!ui.pendFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPendForm()"><span>Añadir pendiente</span><button class="plus-sq" style="background:rgba(5,150,105,0.9);">+</button></div>`; return; }
+      const p = ui.editingPend, hoy = todayDDMMYYYY(0), manana = todayDDMMYYYY(1);
       box.innerHTML = `<div class="inline-form" style="border-color:rgba(52,211,153,0.75);">
-        <div class="form-head">
-          <span>${p.id ? '✎ Editar pendiente' : '+ Nuevo pendiente'}</span>
-          <button class="btn-close-txt" style="color:#6EE7B7;" onclick="closePendForm()">Cerrar ▲</button>
-        </div>
-        <div class="label-sm">Pendiente</div>
-        <input type="text" id="pen-titulo" class="text-input sm" placeholder="Ej. Agendar cita con el dentista" value="${esc(p.titulo)}" oninput="ui.editingPend.titulo=this.value" />
+        <div class="form-head"><span>${p.id ? '✎ Editar pendiente' : '+ Nuevo pendiente'}</span><button class="btn-close-txt" style="color:#6EE7B7;" onclick="closePendForm()">Cerrar ▲</button></div>
+        <div class="label-sm">Pendiente</div><input type="text" id="pen-titulo" class="text-input sm" placeholder="Ej. Agendar cita con el dentista" value="${esc(p.titulo)}" oninput="ui.editingPend.titulo=this.value" />
         <div class="label-sm">Fecha:</div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button class="seg-btn ${p.fecha === hoy ? 'active-green' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${hoy}';renderPendForm()">Hoy</button>
@@ -1080,125 +631,86 @@
           <input type="date" class="text-input sm" style="flex:1;" value="${toIsoDate(p.fecha)}" onchange="ui.editingPend.fecha=fromIsoDate(this.value);renderPendForm()" />
         </div>
         <div class="label-sm">Quién lo hace:</div>
-        <div class="seg-3">
-          ${ASSIGN_PEOPLE.map(per => `
-            <button class="seg-btn ${p.quien === per ? 'active-green' : ''}" onclick="ui.editingPend.quien='${per}';renderPendForm()">${per}</button>
-          `).join('')}
-        </div>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${p.quien === per ? 'active-green' : ''}" onclick="ui.editingPend.quien='${per}';renderPendForm()">${per}</button>`).join('')}</div>
         <button class="btn-primary" style="background:rgba(5,150,105,0.9);margin-top:4px;" onclick="submitPendiente()">Guardar en Pendientes</button>
       </div>`;
     }
 
-    async function submitPendiente() {
+    function submitPendiente() {
       const titulo = (document.getElementById('pen-titulo').value || '').trim();
       if (!titulo) return alert('Escribe el pendiente.');
-      ui.editingPend.titulo = titulo;
-      state = await runServer('savePendiente', ui.editingPend);
-      closePendForm();
-      renderPendientes();
+      const item = { ...ui.editingPend, id: ui.editingPend.id || ('tar_' + Date.now()), titulo };
+      upsertLocalItem(state.pendientes, item);
+      closePendForm(); renderPendientes();
+      runServer('savePendiente', item).catch(() => {});
     }
 
     function renderGastos() {
       const total = state.gastos.reduce((s, g) => s + Number(g.monto || 0), 0);
       document.getElementById('gastos-total').textContent = `Mes: S/ ${total.toFixed(2)}`;
-
       document.getElementById('gastos-list').innerHTML = state.gastos.map(g => `
         <div class="item-card ${g.pagado ? 'done' : ''}">
-          <button class="chk-box ${g.pagado ? 'checked-sky' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">
-            ${g.pagado ? '✓' : ''}
-          </button>
+          <button class="chk-box ${g.pagado ? 'checked-sky' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(g.servicio)}</div>
-            <div class="item-meta">
-              ${g.pagado
-                ? `<span>S/ ${Number(g.monto).toFixed(2)} · Registrado ${esc(g.fecha)} · ${g.quien}</span>`
-                : `<span class="price-txt">S/ ${Number(g.monto).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`
-              }
-            </div>
+            <div class="item-meta">${g.pagado ? `<span>S/ ${Number(g.monto).toFixed(2)} · Registrado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${Number(g.monto).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openGastoForm('${g.id}')">✎</button>
           <button class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">Pag.</button>
-        </div>
-      `).join('');
-
+        </div>`).join('');
       renderGastoForm();
     }
 
-    async function onToggleGasto(id, pagado) {
-      state = await runServer('toggleGastoPagado', id, pagado);
+    function onToggleGasto(id, pagado) {
+      const it = state.gastos.find(x => String(x.id) === String(id));
+      if (it) { it.pagado = pagado; if (pagado) it.fecha = todayDDMMYYYY(0); }
       renderGastos();
+      runServer('toggleGastoPagado', id, pagado).catch(() => {});
     }
 
     function openGastoForm(id = null) {
       ui.gastoFormOpen = true;
-      if (id) {
-        const g = state.gastos.find(x => x.id === id);
-        ui.editingGasto = { ...g };
-      } else {
-        ui.editingGasto = { id: '', servicio: '', monto: '', fecha: todayDDMMYYYY(0), quien: 'Papá', pagado: false };
-      }
+      ui.editingGasto = id ? { ...state.gastos.find(x => String(x.id) === String(id)) } : { id: '', servicio: '', monto: '', fecha: todayDDMMYYYY(0), quien: 'Papá', pagado: false };
       renderGastoForm();
     }
-
     function closeGastoForm() { ui.gastoFormOpen = false; ui.editingGasto = null; renderGastoForm(); }
 
     function renderGastoForm() {
       const box = document.getElementById('gastos-form-container');
-      if (!ui.gastoFormOpen) {
-        box.innerHTML = `<div class="dashed-bar" onclick="openGastoForm()">
-          <span>Agregar gasto fijo</span>
-          <button class="plus-sq" style="background:rgba(2,132,199,0.9);">+</button>
-        </div>`;
-        return;
-      }
+      if (!ui.gastoFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openGastoForm()"><span>Agregar gasto fijo</span><button class="plus-sq" style="background:rgba(2,132,199,0.9);">+</button></div>`; return; }
       const g = ui.editingGasto;
       box.innerHTML = `<div class="inline-form" style="border-color:rgba(56,189,248,0.75);">
-        <div class="form-head">
-          <span>Editar / Agregar gasto fijo</span>
-          <button class="btn-close-txt" style="color:var(--sky);" onclick="closeGastoForm()">Cerrar ▲</button>
-        </div>
-        <div class="label-sm">Servicio</div>
-        <input type="text" id="gas-servicio" class="text-input sm" placeholder="Ej. Luz, Gas, Internet" value="${esc(g.servicio)}" oninput="ui.editingGasto.servicio=this.value" />
+        <div class="form-head"><span>Editar / Agregar gasto fijo</span><button class="btn-close-txt" style="color:var(--sky);" onclick="closeGastoForm()">Cerrar ▲</button></div>
+        <div class="label-sm">Servicio</div><input type="text" id="gas-servicio" class="text-input sm" placeholder="Ej. Luz, Gas, Internet" value="${esc(g.servicio)}" oninput="ui.editingGasto.servicio=this.value" />
         <div class="grid-2">
-          <div>
-            <div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div>
-            <input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:#FBBF24;font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" />
-          </div>
-          <div>
-            <div class="label-sm" style="margin-bottom:5px;">Fecha de pago</div>
-            <input type="date" id="gas-fecha" class="text-input sm" value="${toIsoDate(g.fecha)}" onchange="ui.editingGasto.fecha=fromIsoDate(this.value)" />
-          </div>
+          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:#FBBF24;font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
+          <div><div class="label-sm" style="margin-bottom:5px;">Fecha de pago</div><input type="date" id="gas-fecha" class="text-input sm" value="${toIsoDate(g.fecha)}" onchange="ui.editingGasto.fecha=fromIsoDate(this.value)" /></div>
         </div>
         <div class="form-hint">Al marcar pagado o registrar, el día se actualiza automáticamente.</div>
         <div class="label-sm">Quién paga:</div>
-        <div class="seg-3">
-          ${ASSIGN_PEOPLE.map(per => `
-            <button class="seg-btn ${g.quien === per ? 'active-blue' : ''}" onclick="ui.editingGasto.quien='${per}';renderGastoForm()">${per}</button>
-          `).join('')}
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px;">
-          <button class="btn-cancel" onclick="closeGastoForm()">Cancelar</button>
-          <button class="btn-primary" style="background:rgba(2,132,199,0.9);" onclick="submitGasto()">Guardar gasto fijo</button>
-        </div>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${g.quien === per ? 'active-blue' : ''}" onclick="ui.editingGasto.quien='${per}';renderGastoForm()">${per}</button>`).join('')}</div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px;"><button class="btn-cancel" onclick="closeGastoForm()">Cancelar</button><button class="btn-primary" style="background:rgba(2,132,199,0.9);" onclick="submitGasto()">Guardar gasto fijo</button></div>
       </div>`;
     }
 
-    async function submitGasto() {
+    function submitGasto() {
       const servicio = (document.getElementById('gas-servicio').value || '').trim();
       if (!servicio) return alert('Escribe el nombre del servicio.');
-      ui.editingGasto.servicio = servicio;
-      ui.editingGasto.monto = document.getElementById('gas-monto').value || 0;
       const fechaIso = document.getElementById('gas-fecha').value;
-      if (fechaIso) ui.editingGasto.fecha = fromIsoDate(fechaIso);
-      state = await runServer('saveGasto', ui.editingGasto);
-      closeGastoForm();
-      renderGastos();
+      const item = {
+        ...ui.editingGasto,
+        id: ui.editingGasto.id || ('gas_' + Date.now()),
+        servicio,
+        monto: Number(document.getElementById('gas-monto').value) || 0,
+        fecha: fechaIso ? fromIsoDate(fechaIso) : ui.editingGasto.fecha
+      };
+      upsertLocalItem(state.gastos, item);
+      closeGastoForm(); renderGastos();
+      runServer('saveGasto', item).catch(() => {});
     }
 
     function esc(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
   </script>
 </body>
